@@ -1,8 +1,10 @@
 namespace NotificationApi;
 
+/// <summary>In-memory notification store with seed data for local demos.</summary>
 public static class Storage
 {
     private static readonly List<Notification> _notifications = new();
+    // Fast lookup by id; list order preserved for GET /notifications.
     private static readonly Dictionary<int, Notification> _byId = new();
     private static int _nextId = 1;
 

@@ -1,3 +1,4 @@
+// HTTP entry point: minimal API routes for notification CRUD and delivery.
 using System.Reflection;
 using System.Text.Json;
 using NotificationApi;
@@ -10,6 +11,7 @@ builder.Services.AddSingleton<NotificationProcessor>();
 
 var app = builder.Build();
 
+// Demo data loaded on startup; in-memory only (resets when the process restarts).
 Storage.Seed();
 
 app.MapPost("/notifications", (CreateNotificationRequest req, ILogger<Program> logger) =>

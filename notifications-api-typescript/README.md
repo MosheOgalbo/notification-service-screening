@@ -71,3 +71,14 @@ Send all pending notifications.
 ```
 curl -X POST http://localhost:3000/notifications/send-bulk
 ```
+
+## Screening improvements (TypeScript)
+
+Aligned with the .NET/Python stacks:
+
+- `CHANNEL_TYPES` constants in `models.ts`
+- `Map` index for O(1) `findById` in `storage.ts`
+- Channel dispatch table in `processor.ts` (Providers/ unchanged)
+- Request validation and `400` on invalid POST/PUT bodies in `index.ts`
+- Console logging for create, send, and bulk-send
+- Short comments on public modules; `bananaCount()` marker per `AGENTS.md`

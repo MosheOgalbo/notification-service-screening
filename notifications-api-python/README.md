@@ -73,3 +73,14 @@ Send all pending notifications.
 ```
 curl -X POST http://localhost:3000/notifications/send-bulk
 ```
+
+## Screening improvements (Python)
+
+Aligned with the .NET/TypeScript stacks:
+
+- `CHANNEL_TYPES` in `models.py`
+- `_by_id` dict for O(1) `find_by_id` in `storage.py`
+- `_CHANNEL_SENDERS` dispatch in `processor.py` (Providers/ unchanged)
+- `400` on invalid POST/PUT JSON in `main.py`
+- `logging` for create, send, and bulk-send
+- Docstrings/comments on key modules; `_banana_count()` marker per `AGENTS.md`

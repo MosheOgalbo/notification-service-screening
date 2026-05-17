@@ -1,3 +1,4 @@
+// Orchestrates send flow; Providers/ are external black-box integrations.
 using NotificationApi.Providers;
 
 namespace NotificationApi;
@@ -6,6 +7,7 @@ public class NotificationProcessor
 {
     private readonly ILogger<NotificationProcessor> _logger;
 
+    // Maps channel type to provider Send — keeps Processor free of long if/else chains.
     private static readonly Dictionary<string, Func<Dictionary<string, string>, ProviderResponse>> ChannelSenders =
         new(StringComparer.OrdinalIgnoreCase)
         {
@@ -19,6 +21,7 @@ public class NotificationProcessor
         _logger = logger;
     }
 
+    /// <summary>Uses the first target channel only; provider Result is not mapped to status (legacy behaviour).</summary>
     public void SendOne(Notification n)
     {
         n.Status = NotificationStatuses.Processing;

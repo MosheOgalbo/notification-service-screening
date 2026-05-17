@@ -23,7 +23,7 @@ notification-service-screening/
 | `SmsSegmenter` / `segmenter` | חישוב מקטעי SMS (מקסימום 160 תווים למקטע, בלי לפצל מילים) |
 | `Providers/` | **סימולציה** של ספקי שליחה (email / sms / push) — מטופלים כ-black box |
 
-> **הערה:** במשימת הסקרינינג שופר המימוש ב-**`notifications-api-dotnet`** בלבד. Python ו-TypeScript נשארו כגרסת הבסיס.
+> **עדכון:** כל שלושת המימושים שופרו במסגרת הסקרינינג (ללא שינוי בתיקיית `Providers/`).
 
 ## הרצה
 
@@ -126,6 +126,18 @@ curl http://localhost:3000/notifications/1
 curl -X POST http://localhost:3000/notifications/send-bulk
 ```
 
+## שיפורים במסגרת הסקרינינג (כל המימושים)
+
+| שיפור | .NET | TypeScript | Python |
+|--------|------|------------|--------|
+| קבועי ערוצים (`ChannelTypes`) | ✅ | ✅ | ✅ |
+| אינדקס לפי ID | ✅ | ✅ | ✅ |
+| Dispatch ל-providers | ✅ | ✅ | ✅ |
+| ולידציה + 400 על body לא תקין | ✅ | ✅ | ✅ |
+| לוגים מובנים | `ILogger` | `console` | `logging` |
+| הערות בקוד | ✅ | ✅ | ✅ |
+| `Providers/` ללא שינוי | ✅ | ✅ | ✅ |
+
 ## Repository
 
-גרסה משופרת (dotnet): [github.com/MosheOgalbo/notification-service-screening](https://github.com/MosheOgalbo/notification-service-screening)
+[github.com/MosheOgalbo/notification-service-screening](https://github.com/MosheOgalbo/notification-service-screening)

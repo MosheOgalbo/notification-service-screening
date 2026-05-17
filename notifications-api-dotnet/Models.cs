@@ -1,5 +1,7 @@
 namespace NotificationApi;
 
+// Shared domain types for the .NET notification API.
+
 public static class NotificationStatuses
 {
     public const string Pending = "pending";

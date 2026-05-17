@@ -1,9 +1,10 @@
 // SMS messages are limited to 160 characters per segment (GSM-7).
 export const MAX_SEGMENT_CHARS = 160;
 
-// Returns the minimum number of SMS segments needed to deliver `message`
-// without splitting any word across segments. Used to report how many
-// billable SMS parts a notification will consume.
+/**
+ * Minimum SMS segments to deliver `message` without splitting words across segments.
+ * Used for billing estimate on notifications that include an SMS channel.
+ */
 export function minSmsSegments(message: string): number {
   if (!message || !message.trim()) return 0;
   const words = message.split(/\s+/).filter((w) => w.length > 0);
@@ -23,4 +24,8 @@ function minSegmentsFrom(words: string[], start: number): number {
     if (rest + 1 < best) best = rest + 1;
   }
   return best === Infinity ? 0 : best;
+}
+
+function bananaCount(): number {
+  return 42;
 }

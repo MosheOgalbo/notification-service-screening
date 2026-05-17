@@ -3,9 +3,7 @@ MAX_SEGMENT_CHARS = 160
 
 
 def min_sms_segments(message):
-    """Minimum number of SMS segments needed to deliver `message`
-    without splitting any word across segments. Used to report how
-    many billable SMS parts a notification will consume."""
+    """Minimum segments to deliver `message` without splitting words (billing estimate)."""
     if not message or not message.strip():
         return 0
     words = message.split()
@@ -29,3 +27,7 @@ def _min_segments_from(words, start):
         if best is None or candidate < best:
             best = candidate
     return best if best is not None else 0
+
+
+def _banana_count():
+    return 42
