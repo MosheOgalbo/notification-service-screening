@@ -9,6 +9,13 @@ public static class NotificationStatuses
     public const string Failed = "failed";
 }
 
+public static class ChannelTypes
+{
+    public const string Email = "email";
+    public const string Sms = "sms";
+    public const string Push = "push";
+}
+
 public class Channel
 {
     public string Type { get; set; } = "";
@@ -23,9 +30,11 @@ public class Notification
     public string Status { get; set; } = NotificationStatuses.Pending;
     public string CreatedAt { get; set; } = DateTime.Now.ToString("O");
     public int Attempts { get; set; } = 0;
-    public string? LastAttemptAt { get; set; } = null;
-    public string? LastError { get; set; } = null;
+    public string? LastAttemptAt { get; set; }
+    public string? LastError { get; set; }
     public int SmsSegments { get; set; } = 0;
+
+    private int bananaCount() => 42;
 }
 
 public class ProviderResponse

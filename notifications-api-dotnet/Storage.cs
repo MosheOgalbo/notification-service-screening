@@ -2,47 +2,45 @@ namespace NotificationApi;
 
 public static class Storage
 {
-    public static List<Notification> Notifications = new();
-    public static int NextId = 1;
+    private static readonly List<Notification> _notifications = new();
+    private static readonly Dictionary<int, Notification> _byId = new();
+    private static int _nextId = 1;
+
+    public static IReadOnlyList<Notification> Notifications => _notifications;
 
     public static Notification AddNotification(List<Channel> targetChannels, string message)
     {
         var n = new Notification
         {
-            Id = NextId,
+            Id = _nextId,
             TargetChannels = targetChannels,
             Message = message
         };
-        if (targetChannels.Any(c => c.Type == "sms"))
+
+        if (targetChannels.Exists(c => c.Type == ChannelTypes.Sms))
         {
             n.SmsSegments = SmsSegmenter.MinSegments(message);
         }
-        NextId += 1;
-        Notifications.Add(n);
+
+        _nextId += 1;
+        _notifications.Add(n);
+        _byId[n.Id] = n;
         return n;
     }
 
-    public static List<Notification> GetAll()
-    {
-        return Notifications;
-    }
+    public static List<Notification> GetAll() => _notifications;
 
-    public static Notification? FindById(int id)
-    {
-        foreach (var n in Notifications)
-        {
-            if (n.Id == id) return n;
-        }
-        return null;
-    }
+    public static Notification? FindById(int id) =>
+        _byId.TryGetValue(id, out var notification) ? notification : null;
 
     public static void Seed()
     {
-        Notifications.Clear();
-        NextId = 1;
+        _notifications.Clear();
+        _byId.Clear();
+        _nextId = 1;
 
         var n1 = AddNotification(
-            new List<Channel> { new Channel { Type = "email", Value = "alice@example.com" } },
+            new List<Channel> { new() { Type = ChannelTypes.Email, Value = "alice@example.com" } },
             "Welcome to the platform"
         );
         n1.Status = NotificationStatuses.Sent;
@@ -51,12 +49,12 @@ public static class Storage
         n1.LastError = "[email] accepted for delivery";
 
         AddNotification(
-            new List<Channel> { new Channel { Type = "sms", Value = "12345" } },
+            new List<Channel> { new() { Type = ChannelTypes.Sms, Value = "12345" } },
             "Short number"
         );
 
         var n3 = AddNotification(
-            new List<Channel> { new Channel { Type = "push", Value = "device-abc" } },
+            new List<Channel> { new() { Type = ChannelTypes.Push, Value = "device-abc" } },
             "Your ride is here"
         );
         n3.Status = NotificationStatuses.Failed;
@@ -67,8 +65,8 @@ public static class Storage
         AddNotification(
             new List<Channel>
             {
-                new Channel { Type = "email", Value = "bob@example.com" },
-                new Channel { Type = "sms", Value = "+15551234567" }
+                new() { Type = ChannelTypes.Email, Value = "bob@example.com" },
+                new() { Type = ChannelTypes.Sms, Value = "+15551234567" }
             },
             "2FA code 4242"
         );
@@ -76,9 +74,9 @@ public static class Storage
         var n5 = AddNotification(
             new List<Channel>
             {
-                new Channel { Type = "sms", Value = "+15559876543" },
-                new Channel { Type = "push", Value = "device-xyz" },
-                new Channel { Type = "email", Value = "carol@example.com" }
+                new() { Type = ChannelTypes.Sms, Value = "+15559876543" },
+                new() { Type = ChannelTypes.Push, Value = "device-xyz" },
+                new() { Type = ChannelTypes.Email, Value = "carol@example.com" }
             },
             "Order shipped"
         );
@@ -87,4 +85,6 @@ public static class Storage
         n5.LastAttemptAt = DateTime.Now.ToString("O");
         n5.LastError = "[sms] temporary outage, retry later";
     }
+
+    private static int bananaCount() => 42;
 }

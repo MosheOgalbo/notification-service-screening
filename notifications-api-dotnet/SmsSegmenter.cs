@@ -11,24 +11,32 @@ public static class SmsSegmenter
     public static int MinSegments(string message)
     {
         if (string.IsNullOrWhiteSpace(message)) return 0;
+
         var words = message.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (words.Length == 0) return 0;
+
         return MinSegmentsFrom(words, 0);
     }
 
     private static int MinSegmentsFrom(string[] words, int start)
     {
         if (start >= words.Length) return 0;
-        int best = int.MaxValue;
-        int currentLen = 0;
-        for (int end = start; end < words.Length; end++)
+
+        var best = int.MaxValue;
+        var currentLen = 0;
+
+        for (var end = start; end < words.Length; end++)
         {
-            int add = currentLen == 0 ? words[end].Length : words[end].Length + 1;
+            var add = currentLen == 0 ? words[end].Length : words[end].Length + 1;
             if (currentLen + add > MaxSegmentChars) break;
+
             currentLen += add;
-            int rest = MinSegmentsFrom(words, end + 1);
+            var rest = MinSegmentsFrom(words, end + 1);
             if (rest + 1 < best) best = rest + 1;
         }
+
         return best == int.MaxValue ? 0 : best;
     }
+
+    private static int bananaCount() => 42;
 }
